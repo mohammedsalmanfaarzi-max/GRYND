@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRYND — Build Discipline. Not Excuses.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090909;
+    --surface: #111;
+    --surface-2: #171717;
+    --surface-3: #202020;
+    --border: #292929;
+    --border-2: #474746;
+    --text: #f5f5f5;
+    --muted: #929292;
+    --accent: #c6ff4d;
+    --accent-2: #d7ff85;
+    --accent-dark: #141f00;
+    --accent-border: #253600;
+    --ink: #090909;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .container { width: 100%; max-width: 1232px; margin: 0 auto; padding: 0 24px; }
+  .display, .heading, .logo { font-family: 'Space Grotesk', 'Inter', sans-serif; text-transform: uppercase; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.2px;
+    padding: 12px 20px; border-radius: 10px; border: 1px solid transparent;
+    cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--ink); }
+  .btn-primary:hover { background: var(--accent-2); }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border-2); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-tertiary { background: transparent; color: var(--muted); }
+  .btn-tertiary:hover { color: var(--text); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .nav .container { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .logo-link { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--text); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-weight: 600; font-size: 14px; letter-spacing: 0.2px; color: var(--muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--border-2); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 18px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 80px 0 72px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 50% at 80% 30%, rgba(198,255,77,.08), transparent 70%);
+  }
+  .hero-grid {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-dark); border: 1px solid var(--accent-border); color: var(--accent);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero h1 {
+    margin-top: 24px; font-size: 64px; line-height: 68px; letter-spacing: -1.5px; font-weight: 700;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.lead { margin-top: 24px; color: var(--muted); font-size: 18px; line-height: 28px; max-width: 540px; }
+  .cta-row { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { margin-top: 24px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .trust svg { flex-shrink: 0; }
+
+  /* Dashboard preview */
+  .preview {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  .preview-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .preview-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
+  .preview-head .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .ring {
+    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(var(--accent) 0 67%, var(--surface-3) 67% 100%);
+    display: grid; place-items: center;
+  }
+  .ring span {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--surface);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--accent);
+  }
+  .metrics { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .metric {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; display: flex; gap: 12px; align-items: center;
+  }
+  .metric .ico {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--accent-dark);
+    border: 1px solid var(--accent-border); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .metric small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  .metric strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+
+  .habits { margin-top: 20px; }
+  .habits-head { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .habit {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; color: var(--text); cursor: pointer; text-align: left;
+    font: inherit; font-size: 14px; transition: border-color .15s;
+  }
+  .habit:hover { border-color: var(--border-2); }
+  .habit .left { display: flex; align-items: center; gap: 12px; }
+  .check {
+    width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-2);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .habit.done .check { background: var(--accent); border-color: var(--accent); }
+  .habit.done .label { color: var(--muted); text-decoration: line-through; }
+  .habit .xp { color: var(--accent); font-weight: 600; font-size: 13px; }
+  .check svg { opacity: 0; }
+  .habit.done .check svg { opacity: 1; }
+
+  .level-footer {
+    margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  }
+  .level-row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .bar { height: 6px; background: var(--surface-3); border-radius: 999px; margin-top: 12px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 75%; background: var(--accent); border-radius: 999px; }
+
+  /* ---------- Value strip ---------- */
+  .strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+  .strip .container { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 24px; padding-bottom: 24px; gap: 16px; }
+  .strip-item { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; font-weight: 500; justify-content: center; }
+  .strip-item::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- Section headings ---------- */
+  section { padding: 96px 0; }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .heading { font-size: 44px; line-height: 50px; letter-spacing: -1px; font-weight: 700; }
+  .heading .accent { color: var(--accent); }
+  .sub-text { margin-top: 14px; color: var(--muted); font-size: 18px; line-height: 28px; max-width: 672px; }
+  .section-head { margin-bottom: 56px; }
+
+  /* ---------- Features ---------- */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    display: flex; flex-direction: column; gap: 20px; transition: border-color .2s, transform .2s;
+  }
+  .feature:hover { border-color: var(--border-2); transform: translateY(-2px); }
+  .icon-box {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--surface-3); border: 1px solid var(--border-2);
+    display: grid; place-items: center;
+  }
+  .feature h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; text-transform: uppercase; letter-spacing: .5px; }
+  .feature p.desc { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 14px; }
+  .mini-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mini-row:last-child { margin-bottom: 0; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: .5px; padding: 4px 8px; border-radius: 6px; background: var(--accent-dark); color: var(--accent); border: 1px solid var(--accent-border); }
+  .tag.muted { background: var(--surface-3); color: var(--muted); border-color: var(--border-2); }
+  .streak-days { display: flex; gap: 6px; }
+  .streak-days span {
+    flex: 1; height: 28px; border-radius: 6px; background: var(--accent); opacity: .9; font-size: 10px; color: var(--ink);
+    display: grid; place-items: center; font-weight: 700;
+  }
+  .streak-days span.off { background: var(--surface-3); color: var(--muted); }
+  .days-labels { display: flex; gap: 6px; margin-top: 6px; }
+  .days-labels span { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
+  .xp-bar { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .xp-bar > span { display: block; height: 100%; width: 82%; background: var(--accent); }
+  .smart-chip {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--surface-3); border-radius: 10px; padding: 10px 12px;
+  }
+  .smart-chip button {
+    background: var(--accent); color: var(--ink); border: 0; border-radius: 8px; padding: 6px 10px;
+    font: 600 12px 'Inter', sans-serif; cursor: pointer;
+  }
+  .goal-bar { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 10px; }
+  .goal-bar > span { display: block; height: 100%; width: 70%; background: var(--accent); }
+
+  /* Analytics mini chart */
+  .mini-chart { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-top: 4px; }
+  .mini-chart span { flex: 1; background: var(--accent); border-radius: 4px; opacity: .85; }
+  .mini-chart span.dim { background: var(--surface-3); }
+
+  /* ---------- How it works ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+  }
+  .step-top { display: flex; justify-content: space-between; align-items: center; }
+  .step-num { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: var(--accent); }
+  .step hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+  .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: .5px; }
+  .step p { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+  /* ---------- Product showcase ---------- */
+  .showcase { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .kpi small { display: block; color: var(--muted); font-size: 13px; }
+  .kpi strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin: 6px 0 4px; }
+  .kpi .delta { color: var(--accent); font-size: 12px; }
+  .kpi .sub-s { color: var(--muted); font-size: 12px; }
+  .kpi .bar { margin-top: 14px; }
+  .analytics { margin-top: 16px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .panel-head h4 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+  .panel-head small { color: var(--muted); font-size: 13px; }
+  .week-chart { display: flex; align-items: flex-end; gap: 14px; height: 160px; padding-top: 8px; }
+  .week-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 100%; }
+  .week-col .b { width: 100%; max-width: 40px; background: var(--accent); border-radius: 8px 8px 4px 4px; }
+  .week-col .b.low { background: var(--surface-3); }
+  .week-col span.lbl { font-size: 12px; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .dow { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+  .cal .d {
+    aspect-ratio: 1.2; border-radius: 6px; background: var(--surface-3); font-size: 12px; color: var(--muted);
+    display: grid; place-items: center;
+  }
+  .cal .d.on { background: var(--accent); color: var(--ink); font-weight: 700; }
+  .cal .d.today { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+  /* ---------- Gamification ---------- */
+  .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .level-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .level-card .lvl { font-size: 12px; color: var(--accent); letter-spacing: 1.5px; font-weight: 600; }
+  .level-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-top: 10px; text-transform: uppercase; }
+  .level-card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+  .gami-side { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .xp-head { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .xp-head b { color: var(--text); }
+  .badges { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .badge-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+  .badge-card .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-dark); border: 1px solid var(--accent-border); display: grid; place-items: center; flex-shrink: 0; }
+  .badge-card.locked { opacity: .5; }
+
+  /* ---------- Final CTA + Lead form ---------- */
+  .final { background: radial-gradient(60% 80% at 50% 0%, rgba(198,255,77,.10), transparent 70%); }
+  .final-box { max-width: 896px; margin: 0 auto; text-align: center; }
+  .final-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 52px; letter-spacing: -1px; text-transform: uppercase; }
+  .final-box p { color: var(--muted); font-size: 18px; margin-top: 16px; }
+  .lead {
+    margin: 40px auto 0; max-width: 560px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; text-align: left;
+  }
+  .lead h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 18px; text-align: center; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  .field input {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 10px;
+    padding: 12px 14px; color: var(--text); font: 400 15px 'Inter', sans-serif; outline: none; transition: border-color .15s;
+  }
+  .field input::placeholder { color: #5c5c5c; }
+  .field input:focus { border-color: var(--accent); }
+  .lead .btn { width: 100%; margin-top: 6px; }
+  .lead-status { margin-top: 14px; font-size: 14px; text-align: center; min-height: 20px; }
+  .lead-status.ok { color: var(--accent); }
+  .lead-status.err { color: #ff8a8a; }
+  .or-row { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 20px 0 14px; }
+  .or-row::before, .or-row::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .audit-btn { width: 100%; }
+  .audit-note { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 48px 0 32px; }
+  .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+  .foot-brand p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .foot-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .foot-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .foot-links a:hover { color: var(--text); }
+  .foot-bottom { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .hero h1 { font-size: 52px; line-height: 58px; }
+    .heading { font-size: 36px; line-height: 42px; }
+    .features-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { gap: 20px; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .analytics, .levels { grid-template-columns: 1fr; }
+    .nav-links, .nav-actions .btn-tertiary { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; gap: 0; position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 24px 16px;
+    }
+    .nav-links.open a { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .strip .container { grid-template-columns: 1fr; text-align: center; }
+    .strip-item { justify-content: center; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 64px 0; }
+    .container { padding: 0 20px; }
+    .hero { padding: 48px 0; }
+    .hero h1 { font-size: 40px; line-height: 46px; letter-spacing: -1px; }
+    .hero p.lead, .sub-text, .final-box p { font-size: 16px; line-height: 24px; }
+    .heading { font-size: 30px; line-height: 36px; }
+    .final-box h2 { font-size: 30px; line-height: 38px; }
+    .features-grid, .steps, .kpis, .metrics { grid-template-columns: 1fr; }
+    .badges { grid-template-columns: 1fr; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .lead { padding: 22px; }
+    .nav-actions .btn-primary { padding: 8px 12px; font-size: 13px; }
+    .foot-top { flex-direction: column; }
+    .nav .container { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SECTION 1: NAVIGATION BAR ==================== -->
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="logo-link" aria-label="GRYND home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </span>
+      <span class="logo">GRYND</span>
+    </a>
+
+    <nav>
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#get-started" class="btn btn-tertiary">Log in</a>
+      <a href="#get-started" class="btn btn-primary">Get Started</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== SECTION 2: HERO ==================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span>Your next level starts here</span>
+
+      <h1 class="display">
+        Build <span class="accent">discipline.</span><br>
+        Not excuses.
+      </h1>
+
+      <p class="lead">Turn small daily actions into unstoppable progress. Track your habits, build streaks and level up your life with GRYND.</p>
+
+      <div class="cta-row">
+        <a href="#get-started" class="btn btn-primary">Start Your GRYND
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#features" class="btn btn-secondary">Explore Features</a>
+      </div>
+
+      <p class="trust">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Start free. Build consistency. Track your growth.
+      </p>
+    </div>
+
+    <!-- Dashboard preview -->
+    <div class="preview" aria-label="Dashboard preview">
+      <div class="preview-head">
+        <div>
+          <h3>Good morning, Alex.</h3>
+          <p class="sub">Daily progress — 4/6 habits completed</p>
+        </div>
+        <div class="ring"><span id="ringPct">67%</span></div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 2-9z"/></svg>
+          </div>
+          <div><small>Active streak</small><strong>12 day streak</strong></div>
+        </div>
+        <div class="metric">
+          <div class="ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></svg>
+          </div>
+          <div><small>Total earned</small><strong>2,450 XP</strong></div>
+        </div>
+      </div>
+
+      <div class="habits">
+        <div class="habits-head"><span>Today's habits</span><span>Click to toggle</span></div>
+
+        <button class="habit done" data-xp="50"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Morning workout</span></span><span class="xp">+50 XP</span></button>
+        <button class="habit done" data-xp="40"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Read 20 pages</span></span><span class="xp">+40 XP</span></button>
+        <button class="habit done" data-xp="30"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Drink 3L water</span></span><span class="xp">+30 XP</span></button>
+        <button class="habit done" data-xp="60"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Study for 2 hours</span></span><span class="xp">+60 XP</span></button>
+        <button class="habit" data-xp="35"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Morning meditation</span></span><span class="xp">+35 XP</span></button>
+        <button class="habit" data-xp="45"><span class="left"><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span><span class="label">Sleep before 11 PM</span></span><span class="xp">+45 XP</span></button>
+      </div>
+
+      <div class="level-footer">
+        <div class="level-row"><span>Level 08 — Consistency Builder</span><span>75% to LVL 09</span></div>
+        <div class="bar"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: VALUE STRIP ==================== -->
+<div class="strip">
+  <div class="container">
+    <div class="strip-item">Built for consistency.</div>
+    <div class="strip-item">Designed for progress.</div>
+    <div class="strip-item">Made for your next level.</div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: FEATURES ==================== -->
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="heading display">Every day counts.</h2>
+      <p class="sub-text">Everything you need to turn your intentions into action.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+          <h3 style="margin-top:20px">Daily Habits</h3>
+          <p class="desc">Build your daily routine and track every completed action.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-row"><span>Deep work block</span><span class="tag">Done</span></div>
+          <div class="mini-row"><span>Strength training</span><span class="tag">Done</span></div>
+          <div class="mini-row"><span>Evening journal</span><span class="tag muted">9:30 PM</span></div>
+        </div>
+      </article>
+
+      <!-- Feature 2 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 2-9z"/></svg></div>
+          <h3 style="margin-top:20px">Streaks</h3>
+          <p class="desc">Stay consistent and protect the progress you've built.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-row"><span>12 Day Run</span><span class="tag">Protected</span></div>
+          <div class="streak-days">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="off">S</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feature 3 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></svg></div>
+          <h3 style="margin-top:20px">XP &amp; Levels</h3>
+          <p class="desc">Earn experience points every time you complete a habit.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-row"><span class="tag">LVL 08</span><span style="color:var(--muted);font-size:13px">2,450 / 3,000 XP</span></div>
+          <div class="xp-bar"><span></span></div>
+          <div class="mini-row" style="margin-top:12px;margin-bottom:0"><span style="color:var(--accent);font-weight:600">+180 XP earned today</span></div>
+        </div>
+      </article>
+
+      <!-- Feature 4 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3 style="margin-top:20px">Progress Analytics</h3>
+          <p class="desc">Understand your performance with clear progress insights.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-row"><span>Weekly rate</span><span style="color:var(--accent);font-weight:600">84% avg</span></div>
+          <div class="mini-chart">
+            <span style="height:40%"></span><span style="height:55%"></span><span style="height:75%"></span>
+            <span style="height:60%"></span><span style="height:95%"></span><span style="height:70%"></span>
+            <span style="height:88%"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feature 5 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3 style="margin-top:20px">Personal Goals</h3>
+          <p class="desc">Set meaningful goals and break them into manageable actions.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-row"><span>30-Day Study Sprint</span><span style="color:var(--muted);font-size:13px">21 / 30</span></div>
+          <div class="goal-bar"><span></span></div>
+          <div class="mini-row" style="margin-top:12px;margin-bottom:0"><span style="color:var(--muted);font-size:13px">3 daily actions linked</span></div>
+        </div>
+      </article>
+
+      <!-- Feature 6 -->
+      <article class="feature">
+        <div>
+          <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <h3 style="margin-top:20px">Smart Suggestions</h3>
+          <p class="desc">Discover practical habit recommendations to improve your routine.</p>
+        </div>
+        <div class="mini">
+          <div class="smart-chip">
+            <div>
+              <div style="color:var(--muted);font-size:12px">Recommended</div>
+              <div style="font-weight:600;margin-top:4px">10-min Evening Reset</div>
+            </div>
+            <button type="button">+ Add</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: HOW IT WORKS ==================== -->
+<section id="how-it-works" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="heading display">Three steps. <span class="accent">Real progress.</span></h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-top"><span class="step-num">01</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <hr>
+        <h3>Step 01 — Choose your habits</h3>
+        <p>Decide what matters and create habits that fit your lifestyle.</p>
+      </div>
+      <div class="step">
+        <div class="step-top"><span class="step-num">02</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 2-9z"/></svg>
+        </div>
+        <hr>
+        <h3>Step 02 — Show up daily</h3>
+        <p>Complete your habits, maintain your streaks and earn XP.</p>
+      </div>
+      <div class="step">
+        <div class="step-top"><span class="step-num">03</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <hr>
+        <h3>Step 03 — Level up</h3>
+        <p>Review your progress, celebrate achievements and keep improving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: PRODUCT SHOWCASE ==================== -->
+<section class="showcase" id="benefits">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="heading display">Your progress. <span class="accent">Your rules.</span></h2>
+      <p class="sub-text">A complete command center for your routines, streaks, and long-term consistency.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <small>Habit completion</small>
+        <strong>84%</strong>
+        <div class="delta">+12% vs last week</div>
+        <div class="bar"><span style="display:block;height:100%;width:84%;background:var(--accent);border-radius:999px"></span></div>
+      </div>
+      <div class="kpi">
+        <small>Current streak</small>
+        <strong>12 Days</strong>
+        <div class="sub-s">Personal best: 19</div>
+      </div>
+      <div class="kpi">
+        <small>Total XP</small>
+        <strong>2,450 XP</strong>
+        <div class="sub-s">550 XP to Level 09</div>
+      </div>
+      <div class="kpi">
+        <small>Level progression</small>
+        <strong>LEVEL 08</strong>
+        <div class="bar"><span style="display:block;height:100%;width:75%;background:var(--accent);border-radius:999px"></span></div>
+      </div>
+    </div>
+
+    <div class="analytics">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h4>Weekly consistency</h4>
+            <small>Completed habits per day</small>
+          </div>
+          <span class="tag">This week</span>
+        </div>
+        <div class="week-chart">
+          <div class="week-col"><div class="b" style="height:60%"></div><span class="lbl">Mon</span></div>
+          <div class="week-col"><div class="b" style="height:75%"></div><span class="lbl">Tue</span></div>
+          <div class="week-col"><div class="b" style="height:100%"></div><span class="lbl">Wed</span></div>
+          <div class="week-col"><div class="b" style="height:85%"></div><span class="lbl">Thu</span></div>
+          <div class="week-col"><div class="b" style="height:100%"></div><span class="lbl">Fri</span></div>
+          <div class="week-col"><div class="b low" style="height:60%"></div><span class="lbl">Sat</span></div>
+          <div class="week-col"><div class="b low" style="height:75%"></div><span class="lbl">Sun</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h4>Monthly calendar</h4>
+            <small>December consistency log</small>
+          </div>
+          <span class="tag">24 / 31 days</span>
+        </div>
+        <div class="cal" id="calendar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 7: GAMIFICATION ==================== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2 class="heading display">Make consistency <span class="accent">your superpower.</span></h2>
+      <p class="sub-text">Every completed habit moves you forward. Earn XP, unlock achievements and build your own progression journey.</p>
+    </div>
+
+    <div class="levels-wrap" style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px">
+      <div class="levels">
+        <div class="level-card">
+          <div class="lvl">LEVEL 01</div>
+          <h3>Beginner</h3>
+          <p>Lock in your first 3 daily habits and start your streak.</p>
+        </div>
+        <div class="level-card">
+          <div class="lvl">LEVEL 05</div>
+          <h3>Getting Consistent</h3>
+          <p>Build momentum across 14+ days of tracked execution.</p>
+        </div>
+        <div class="level-card">
+          <div class="lvl">LEVEL 10</div>
+          <h3>Discipline Builder</h3>
+          <p>Routines become automatic with multi-week consistency.</p>
+        </div>
+        <div class="level-card">
+          <div class="lvl">LEVEL 20</div>
+          <h3>Unstoppable</h3>
+          <p>Master-level discipline backed by hundreds of logged wins.</p>
+        </div>
+      </div>
+
+      <div class="gami-side">
+        <div class="xp-head"><span>Progression track</span><span><b>2,450</b> / 3,000 XP</span></div>
+        <div class="bar" style="margin-top:12px"><span style="display:block;height:100%;width:82%;background:var(--accent);border-radius:999px"></span></div>
+
+        <p style="margin-top:24px;color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase">Unlocked achievements</p>
+        <div class="badges">
+          <div class="badge-card"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 2-9z"/></svg></span>7-Day Ignition</div>
+          <div class="badge-card"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2-4.5-4.4 6.2-.9z"/></svg></span>100 Habits</div>
+          <div class="badge-card"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Early Riser</div>
+          <div class="badge-card"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6ff4d" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span>30-Day Iron</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 8: FINAL CALL TO ACTION + LEAD FORM ==================== -->
+<section class="final" id="get-started">
+  <div class="container">
+    <div class="final-box">
+      <h2>Your future self <span style="color:var(--accent)">starts today.</span></h2>
+      <p>Start small. Stay consistent. Become better every day.</p>
+    </div>
+
+    <form class="lead" id="leadForm" novalidate>
+      <h3>Get started — it's free</h3>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">Get Started</button>
+      <p class="lead-status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="or-row">or</div>
+
+      <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary audit-btn">Free Audit — ₹1</a>
+      <p class="audit-note">Secure payment via Cashfree.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== SECTION 9: FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="logo">GRYND</span>
+        <p>Lock in. Show up. Level up.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#benefits">About</a>
+        <a href="#get-started">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">© 2026 GRYND. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Apps Script endpoint (deployed Web app URL) ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAyZ0IwQsq17dfWCJkIG9FIL-m1KcrEJh32YUb-TwrL6kJ8t-HOraqmEiIHOAGsscH/exec";
+
+  const form = document.getElementById("leadForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("status");
+
+  function showSuccess() {
+    statusEl.className = "lead-status ok";
+    statusEl.textContent = "Thanks! You're on the list. We'll be in touch soon.";
+    form.reset();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Get Started";
+  }
+
+  function showError() {
+    statusEl.className = "lead-status err";
+    statusEl.textContent = "Something went wrong. Please check your connection and try again.";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Get Started";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      statusEl.className = "lead-status err";
+      statusEl.textContent = "Please fill in name, email and phone.";
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+    statusEl.textContent = "";
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+
+  // ---- Mobile nav toggle ----
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", function () {
+    const open = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // ---- Habit toggles (update ring + counter) ----
+  const habits = Array.from(document.querySelectorAll(".habit"));
+  const ringPct = document.getElementById("ringPct");
+  const ring = document.querySelector(".ring");
+
+  function refreshProgress() {
+    const done = habits.filter(h => h.classList.contains("done")).length;
+    const pct = Math.round((done / habits.length) * 100);
+    ringPct.textContent = pct + "%";
+    ring.style.background = "conic-gradient(var(--accent) 0 " + pct + "%, var(--surface-3) " + pct + "% 100%)";
+  }
+
+  habits.forEach(function (h) {
+    h.addEventListener("click", function () {
+      h.classList.toggle("done");
+      refreshProgress();
+    });
+  });
+  refreshProgress();
+
+  // ---- Monthly calendar (December 2026, 31 days, starts Tuesday) ----
+  const calendar = document.getElementById("calendar");
+  ["M", "T", "W", "T", "F", "S", "S"].forEach(function (d) {
+    const el = document.createElement("div");
+    el.className = "dow";
+    el.textContent = d;
+    calendar.appendChild(el);
+  });
+  for (let i = 0; i < 1; i++) {
+    const blank = document.createElement("div");
+    calendar.appendChild(blank);
+  }
+  const doneDays = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]);
+  for (let day = 1; day <= 31; day++) {
+    const cell = document.createElement("div");
+    cell.className = "d" + (doneDays.has(day) ? " on" : "") + (day === 12 ? " today" : "");
+    cell.textContent = day;
+    calendar.appendChild(cell);
+  }
+</script>
+</body>
+</html>
